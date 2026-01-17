@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h1>Student Details</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full name</th>
+                <th>Email</th>
+                <th>Enrolled Course</th>
+                <th>Trainer Name</th>
+                <th>Active?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for s in students%}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.full_name}}</td>
+                    <td>{{ s.email }}</td>
+                    <td>{{ s.enrolled_course }}</td>
+                    <td>{{ s.trainer }}</td>
+                    <td>{{ s.is_active }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    
+</body>
+</html>

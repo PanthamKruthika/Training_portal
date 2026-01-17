@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h1>Course Details</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Course Name</th>
+                <th>Duration(weeks)</th>
+                <th>Description</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for c in courses%}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{c.course_name}}</td>
+                <td>{{c.duration_weeks}}</td>
+                <td>{{c.description}}</td>
+                <td> <img src="{{ c.course_image.url }}" alt="course image" width="200px"></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+</body>
+</html>
